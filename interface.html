@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rugby Manager 2026 — Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      .topbar { border-bottom: 1px solid var(--border); background: rgba(0,0,0,0.2); }
+      .topbar-inner { display:flex; align-items:center; justify-content:space-between; padding:12px 0; }
+      .breadcrumbs { color: var(--muted); font-size: 14px; }
+      .dashboard { padding: 24px 0 40px; }
+      .dashboard h1 { margin: 6px 0 18px; font-size: clamp(22px, 3.2vw, 28px); }
+      .grid { display:grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+      .card { grid-column: span 4; background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)); border:1px solid var(--border); border-radius:16px; padding:16px; }
+      .card.wide { grid-column: span 8; }
+      .card h2 { margin: 0 0 8px; font-size: 16px; }
+      .list { margin: 8px 0 0; padding: 0; list-style: none; color: var(--muted); }
+      .list li { padding: 8px 0; border-bottom: 1px dashed var(--border); }
+      .list li:last-child { border-bottom: 0; }
+      .kpis { display:flex; gap:12px; flex-wrap:wrap; margin-top: 8px; }
+      .kpi { background: var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 12px; min-width: 120px; }
+      .kpi .label { color: var(--muted); font-size: 12px; }
+      .kpi .value { font-weight: 700; }
+      @media (max-width: 900px){ .card { grid-column: span 6; } .card.wide{ grid-column: span 12; } }
+      @media (max-width: 560px){ .grid { grid-template-columns: repeat(6, 1fr); } .card { grid-column: span 6; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="index.html" class="brand" aria-label="Retour à l’accueil">
+          <span class="brand-logo" aria-hidden="true">🏉</span>
+          <span class="brand-text">Rugby Manager 2026</span>
+        </a>
+        <nav class="nav">
+          <a href="#" aria-disabled="true">Carrière</a>
+          <a href="#" aria-disabled="true">Transferts</a>
+          <a href="#" aria-disabled="true">Finances</a>
+          <a href="#" aria-disabled="true">Matchs</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <div class="container">
+        <div class="breadcrumbs">Accueil / Interface</div>
+        <h1>Tableau de bord du club</h1>
+
+        <div class="grid">
+          <section class="card wide" aria-label="Prochain match">
+            <h2>Prochain match</h2>
+            <div class="kpis">
+              <div class="kpi"><div class="label">Adversaire</div><div class="value">Toulouse</div></div>
+              <div class="kpi"><div class="label">Compétition</div><div class="value">Top 14</div></div>
+              <div class="kpi"><div class="label">Date</div><div class="value">Sam. 20:45</div></div>
+              <div class="kpi"><div class="label">Stade</div><div class="value">Domicile</div></div>
+            </div>
+            <div class="cta-group" style="margin-top:14px;">
+              <button class="btn btn-primary" id="btn-preparer">Préparer le match</button>
+              <button class="btn btn-ghost" id="btn-composition">Choisir la composition</button>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Effectif">
+            <h2>Effectif</h2>
+            <ul class="list">
+              <li>Pilier gauche — 82 GEN</li>
+              <li>Talonneur — 79 GEN</li>
+              <li>Demi de mêlée — 84 GEN</li>
+              <li>Ouverture — 86 GEN</li>
+            </ul>
+          </section>
+
+          <section class="card" aria-label="Finances">
+            <h2>Finances</h2>
+            <div class="kpis">
+              <div class="kpi"><div class="label">Budget</div><div class="value">€ 4.2M</div></div>
+              <div class="kpi"><div class="label">Masse salariale</div><div class="value">€ 2.7M</div></div>
+              <div class="kpi"><div class="label">Sponsors</div><div class="value">€ 1.1M</div></div>
+            </div>
+            <div class="cta-group" style="margin-top:14px;">
+              <button class="btn btn-ghost" id="btn-sponsors">Voir sponsors</button>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Centre d’entraînement">
+            <h2>Centre d’entraînement</h2>
+            <ul class="list">
+              <li>Physique: Séance intensité moyenne</li>
+              <li>Tactique: Lancement en première main</li>
+              <li>Défense: Montée agressive</li>
+            </ul>
+            <div class="cta-group" style="margin-top:14px;">
+              <button class="btn btn-ghost" id="btn-entrainement">Planifier</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2025 Rugby Manager 2026</p>
+        <div class="footer-links">
+          <a href="index.html">Accueil</a>
+          <a href="#">Aide</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      document.getElementById('btn-preparer')?.addEventListener('click', () => alert('Module préparation à venir.'));
+      document.getElementById('btn-composition')?.addEventListener('click', () => alert('Sélecteur de composition à venir.'));
+      document.getElementById('btn-sponsors')?.addEventListener('click', () => alert('Gestion des sponsors bientôt disponible.'));
+      document.getElementById('btn-entrainement')?.addEventListener('click', () => alert('Planning d’entraînement bientôt disponible.'));
+    </script>
+  </body>
+  </html>
+
+
